@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Next Commit at Bottom",
+  "version": "1.0.0",
+  "description": "Adds Previous and Next commit buttons at the bottom of a pull request commit page.",
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
