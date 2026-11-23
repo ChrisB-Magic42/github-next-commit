@@ -1,0 +1,39 @@
+#gh-next-commit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--borderColor-default, #d0d7de);
+}
+
+#gh-next-commit-bar .gh-ncb-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: 1px solid var(--borderColor-default, #d0d7de);
+  border-radius: 6px;
+  background: var(--bgColor-muted, #f6f8fa);
+  color: var(--fgColor-default, #1f2328);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#gh-next-commit-bar .gh-ncb-btn:hover {
+  background: var(--bgColor-neutral-muted, #eaeef2);
+  text-decoration: none;
+}
+
+#gh-next-commit-bar .gh-ncb-btn.gh-ncb-primary {
+  margin-left: auto;
+  border-color: transparent;
+  background: var(--bgColor-accent-emphasis, #0969da);
+  color: var(--fgColor-onEmphasis, #ffffff);
+}
+
+#gh-next-commit-bar .gh-ncb-btn.gh-ncb-primary:hover {
+  background: var(--bgColor-accent-emphasis, #0969da);
+  filter: brightness(0.92);
+}
