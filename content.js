@@ -1,13 +1,17 @@
 const BAR_ID = 'gh-next-commit-bar';
-const COMMIT_PATH = /^\/[^/]+\/[^/]+\/pull\/\d+\/commits\/[0-9a-f]{7,40}/;
+const COMMIT_PATH = /^\/[^/]+\/[^/]+\/pull\/\d+\/(commits|changes)\/[0-9a-f]{7,40}/;
+const COMMIT_HREF = /\/(commits|changes)\/[0-9a-f]{7,40}/;
 
-// Finds GitHub's own Prev and Next links, which carry the p and n keyboard shortcuts
+// Finds GitHub's own Prev and Next links: the p and n shortcut links, else links labelled Prev or Next
 function findNav() {
-  const pick = (key) => {
-    const link = document.querySelector(`a[data-hotkey="${key}"]`);
-    return link && link.getAttribute('href').includes('/commits/') ? link : null;
+  const isCommitLink = (a) => COMMIT_HREF.test(a.getAttribute('href') || '');
+  const pick = (key, label) => {
+    const byKey = document.querySelector(`a[data-hotkey="${key}"]`);
+    if (byKey && isCommitLink(byKey)) return byKey;
+    const links = [...document.querySelectorAll('a[href]')].filter(isCommitLink);
+    return links.find((a) => label.test(a.getAttribute('aria-label') || a.textContent.trim())) || null;
   };
-  return { prev: pick('p'), next: pick('n') };
+  return { prev: pick('p', /^(prev|previous)\b/i), next: pick('n', /^next\b/i) };
 }
 
 // Builds a bottom button that forwards the click to GitHub's own link
