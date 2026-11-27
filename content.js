@@ -29,11 +29,12 @@ function makeButton(label, original, extraClass) {
   return a;
 }
 
-// Link back to the Files changed tab, shown on the last commit where there is no Next link
+// Link to the PR changes tab (the commit address without its id), shown where there is no Next link
 function buildBackLink() {
+  const [, prPath, section] = location.pathname.match(/^(.*\/pull\/\d+)\/(commits|changes)\//);
   const a = document.createElement('a');
   a.className = 'gh-ncb-btn gh-ncb-primary';
-  a.href = `${location.pathname.split('/commits/')[0]}/files`;
+  a.href = `${prPath}/${section === 'changes' ? 'changes' : 'files'}`;
   a.textContent = 'Back to Files changed';
   return a;
 }
